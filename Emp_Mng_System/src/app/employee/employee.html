@@ -1,0 +1,85 @@
+<div class="row">
+  <!-- Table on the left -->
+  <div class="col-8">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Contact</th>
+          <th>Email</th>
+          <th>City</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of empList; track $index) {
+        <tr>
+          <td>{{item.employeeId}}</td>
+          <td>{{item.firstName}}</td>
+          <td>{{item.lastName}}</td>
+          <td>{{item.contactNumber}}</td>
+          <td>{{item.email}}</td>
+          <td>{{item.city}}</td>
+          <td>{{item.address}}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" (click)="editEmployee(item)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteEmployee(item)">Delete</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Form on the right -->
+  <div class="col-4">
+    <div class="card bg-warning p-3">
+      <div class="card-header">
+        <h5>Add / Edit Employee</h5>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="saveEmployee()">
+          <div class="mb-2">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" [(ngModel)]="firstName" name="firstName">
+            <div class="text-danger" *ngIf="submitted && !firstName">
+          First Name is required.
+      </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" [(ngModel)]="lastName" name="lastName">
+            <div class="text-danger" *ngIf="submitted && !lastName">
+          Last Name is required.
+      </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contact</label>
+            <input type="text" class="form-control" [(ngModel)]="contactNumber" name="contactNumber">
+            <div class="text-danger" *ngIf="submitted && !contactNumber">
+          Contact Number is required.
+      </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" [(ngModel)]="email" name="email">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" [(ngModel)]="city" name="city">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" [(ngModel)]="address" name="address">
+          </div>
+          <button type="submit" class="btn btn-success w-100">
+            {{ employeeId ? 'Update' : 'Save' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
